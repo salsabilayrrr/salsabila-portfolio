@@ -5,8 +5,10 @@ import {
   Award,
   BarChart3,
   Briefcase,
+  Check,
   Cloud,
   Code2,
+  Copy,
   Cpu,
   Database,
   Download,
@@ -65,6 +67,7 @@ export default function App() {
   const [expFilter, setExpFilter] = useState('all');
   const [certFilter, setCertFilter] = useState('all');
   const [activeProject, setActiveProject] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -448,13 +451,34 @@ export default function App() {
             </div>
 
             <div className="contact-links">
-              <a href={`mailto:${meta.email}`} className="contact-link-card">
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${meta.email}`}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-link-card"
+              >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
                   <Mail size={16} />
                   {t.contact.emailLabel}
                 </span>
                 <ArrowUpRight size={16} />
               </a>
+
+              <button
+                type="button"
+                className="contact-link-card"
+                style={{ width: '100%', textAlign: 'left' }}
+                onClick={() => {
+                  navigator.clipboard?.writeText(meta.email);
+                  setCopiedEmail(true);
+                  setTimeout(() => setCopiedEmail(false), 2000);
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                  {copiedEmail ? <Check size={16} /> : <Copy size={16} />}
+                  {copiedEmail ? t.contact.copiedLabel : `${t.contact.copyLabel} (${meta.email})`}
+                </span>
+              </button>
 
               <a
                 href={meta.linkedin}

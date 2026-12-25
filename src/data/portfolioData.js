@@ -299,7 +299,9 @@ export const portfolioData = {
     contact: {
       title: 'Mari Berkolaborasi',
       desc: 'Terbuka untuk peluang magang di bidang Business Analyst, Operations Specialist, atau Data Analyst.',
-      emailLabel: 'Kirim Email',
+      emailLabel: 'Kirim Email via Gmail',
+      copyLabel: 'Salin Alamat Email',
+      copiedLabel: 'Email Tersalin!',
       linkedinLabel: 'Terhubung di LinkedIn',
       githubLabel: 'Lihat GitHub',
       cvLabel: 'Unduh CV Lengkap (PDF)',
@@ -597,7 +599,9 @@ export const portfolioData = {
     contact: {
       title: "Let's Work Together",
       desc: 'Open to internship opportunities in Business Analysis, Operations, or Data Analytics.',
-      emailLabel: 'Send Email',
+      emailLabel: 'Send Email via Gmail',
+      copyLabel: 'Copy Email Address',
+      copiedLabel: 'Email Copied!',
       linkedinLabel: 'Connect on LinkedIn',
       githubLabel: 'View GitHub',
       cvLabel: 'Download Full CV (PDF)',
